@@ -170,7 +170,17 @@ public class Xerox3025PrintService extends PrintService {
                         Bitmap.Config.ARGB_8888);
                 // Fill white first (PDF may not fill background)
                 bmp.eraseColor(0xFFFFFFFF);
-                page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT);
+                android.graphics.Matrix m = new android.graphics.Matrix();
+float pw = page.getWidth(), ph = page.getHeight();
+if (pw > ph) {
+    m.postRotate(90);
+    m.postTranslate(ph, 0);
+    float t = pw; pw = ph; ph = t;
+}
+float s = Math.min(bmp.getWidth() / pw, bmp.getHeight() / ph);
+m.postScale(s, s);
+m.postTranslate((bmp.getWidth() - pw * s) / 2f, (bmp.getHeight() - ph * s) / 2f);
+page.render(bmp, null, m, PdfRenderer.Page.RENDER_MODE_FOR_PRINT);
                 page.close();
 
                 pages[i] = bmp;
