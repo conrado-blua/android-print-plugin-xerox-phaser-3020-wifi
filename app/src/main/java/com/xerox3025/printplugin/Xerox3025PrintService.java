@@ -322,7 +322,7 @@ page.render(bmp, null, m, PdfRenderer.Page.RENDER_MODE_FOR_PRINT);
         private List<PrinterInfo> buildPrinterList() {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(
                     service.getApplicationContext());
-            String ip = prefs.getString("printer_ip", "192.168.0.109");
+            String ip = prefs.getString("printer_ip", "192.168.0.100");
             String displayName = prefs.getString("printer_name", "Xerox Phaser 3020");
             PrintLog.i(TAG, "buildPrinterList: name=" + displayName + ", ip=" + ip);
 
