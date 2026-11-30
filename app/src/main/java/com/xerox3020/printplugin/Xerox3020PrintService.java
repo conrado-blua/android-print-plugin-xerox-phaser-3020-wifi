@@ -1,4 +1,4 @@
-package com.xerox3025.printplugin;
+package com.xerox3020.printplugin;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -29,7 +29,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Xerox3025PrintService extends PrintService {
+public class Xerox3020PrintService extends PrintService {
 
     private static final String TAG = "Xerox3020Print";
     private static final String CHANNEL_ID = "print_jobs";
@@ -65,7 +65,7 @@ public class Xerox3025PrintService extends PrintService {
     @Override
     protected PrinterDiscoverySession onCreatePrinterDiscoverySession() {
         PrintLog.i(TAG, "=== onCreatePrinterDiscoverySession ===");
-        return new Xerox3025DiscoverySession(this);
+        return new Xerox3020DiscoverySession(this);
     }
 
     @Override
@@ -279,11 +279,11 @@ page.render(bmp, null, m, PdfRenderer.Page.RENDER_MODE_FOR_PRINT);
     // -------------------------------------------------------------------------
     // Discovery session — advertises the printer to Android's print system
     // -------------------------------------------------------------------------
-    static class Xerox3025DiscoverySession extends PrinterDiscoverySession {
+    static class Xerox3020DiscoverySession extends PrinterDiscoverySession {
 
         private final PrintService service;
 
-        Xerox3025DiscoverySession(PrintService service) {
+        Xerox3020DiscoverySession(PrintService service) {
             this.service = service;
         }
 

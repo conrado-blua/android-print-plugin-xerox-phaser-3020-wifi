@@ -1,1 +1,1 @@
--keep class com.xerox3025.printplugin.** { *; }
+-keep class com.xerox3020.printplugin.** { *; }

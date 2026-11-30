@@ -35,7 +35,7 @@
        
         <!-- The PrintService itself -->
         <service
-            android:name=".Xerox3025PrintService"
+            android:name=".Xerox3020PrintService"
             android:exported="true"
             android:permission="android.permission.BIND_PRINT_SERVICE">
             <intent-filter>

@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.xerox3025.printplugin'
+    namespace 'com.xerox3020.printplugin'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.xerox3025.printplugin"
+        applicationId "com.xerox3020.printplugin"
         minSdk 26
         targetSdk 34
         versionCode Integer.parseInt(project.findProperty("VERSION_CODE") ?: "1")

@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Xerox3025PrintPlugin"
+rootProject.name = "Xerox3020PrintPlugin"
 include ':app'
