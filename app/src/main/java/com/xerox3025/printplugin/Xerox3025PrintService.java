@@ -31,7 +31,7 @@ import java.util.List;
 
 public class Xerox3025PrintService extends PrintService {
 
-    private static final String TAG = "Xerox3025Print";
+    private static final String TAG = "Xerox3020Print";
     private static final String CHANNEL_ID = "print_jobs";
     private volatile boolean cancelled = false;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -323,10 +323,10 @@ page.render(bmp, null, m, PdfRenderer.Page.RENDER_MODE_FOR_PRINT);
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(
                     service.getApplicationContext());
             String ip = prefs.getString("printer_ip", "192.168.0.109");
-            String displayName = prefs.getString("printer_name", "Xerox WorkCentre 3025");
+            String displayName = prefs.getString("printer_name", "Xerox Phaser 3020");
             PrintLog.i(TAG, "buildPrinterList: name=" + displayName + ", ip=" + ip);
 
-            PrinterId printerId = service.generatePrinterId("xerox3025_" + ip);
+            PrinterId printerId = service.generatePrinterId("xerox3020_" + ip);
 
             PrinterCapabilitiesInfo capabilities = new PrinterCapabilitiesInfo.Builder(printerId)
                     .addMediaSize(PrintAttributes.MediaSize.ISO_A4, true)
