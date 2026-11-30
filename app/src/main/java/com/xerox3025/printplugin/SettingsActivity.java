@@ -137,7 +137,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         private String getPrinterIp() {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(requireContext());
-            return prefs.getString("printer_ip", "192.168.0.109");
+            return prefs.getString("printer_ip", "192.168.0.100");
         }
 
         private void runNetworkTest() {
