@@ -8,7 +8,7 @@
             app:key="printer_name"
             app:title="@string/pref_printer_name"
             app:summary="@string/pref_printer_name_summary"
-            app:defaultValue="Xerox WorkCentre 3025"
+            app:defaultValue="Xerox Phaser 3020"
             app:useSimpleSummaryProvider="true" />
 
         <EditTextPreference
