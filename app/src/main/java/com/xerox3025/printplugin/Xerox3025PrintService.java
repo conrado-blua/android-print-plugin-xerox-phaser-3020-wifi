@@ -96,7 +96,7 @@ public class Xerox3025PrintService extends PrintService {
         }
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-        String printerIp = prefs.getString("printer_ip", "192.168.0.109");
+        String printerIp = prefs.getString("printer_ip", "192.168.0.100");
 
         new Thread(() -> {
             try {
