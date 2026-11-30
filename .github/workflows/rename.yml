@@ -1,0 +1,37 @@
+name: Rename 3025 to 3020
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Renombrar carpetas y archivos
+        run: |
+          find app -depth -type d -name 'xerox3025' | while read -r d; do
+            git mv "$d" "$(dirname "$d")/xerox3020"
+          done
+          find app -type f -name '*3025*' | while read -r f; do
+            git mv "$f" "$(dirname "$f")/$(basename "$f" | sed 's/3025/3020/g')"
+          done
+
+      - name: Reemplazar texto en el codigo
+        run: |
+          grep -rIl 'xerox3025\|Xerox3025' app settings.gradle settings.gradle.kts 2>/dev/null \
+            | xargs -r sed -i 's/xerox3025/xerox3020/g; s/Xerox3025/Xerox3020/g'
+
+      - name: Mostrar lo que quedo con 3025
+        run: grep -rIn '3025' app settings.gradle settings.gradle.kts 2>/dev/null || echo "Nada con 3025"
+
+      - name: Commit y push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Rename package and classes from 3025 to 3020"
+          git push
