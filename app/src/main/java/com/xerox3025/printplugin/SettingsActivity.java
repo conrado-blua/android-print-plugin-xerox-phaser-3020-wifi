@@ -243,7 +243,7 @@ public class SettingsActivity extends AppCompatActivity {
             new Thread(() -> {
                 String resultMessage;
                 try {
-                    byte[] urfData = loadAsset("test_page.urf");
+                    byte[] urfData = buildTestPageUrf();
                     IppClient.IppResult result = IppClient.sendPrintJob(ip, urfData, "Test Page");
 
                     if (result.success) {
@@ -291,8 +291,7 @@ public class SettingsActivity extends AppCompatActivity {
                                     android.os.CancellationSignal cancellationSignal,
                                     WriteResultCallback callback) {
                     try {
-                        // Load test PDF and write it
-                        InputStream in = requireContext().getAssets().open("test_page.urf");
+                     
                         // Actually we need a real PDF. Generate a minimal one.
                         byte[] pdf = generateMinimalPdf();
                         FileOutputStream out = new FileOutputStream(destination.getFileDescriptor());
@@ -312,7 +311,31 @@ public class SettingsActivity extends AppCompatActivity {
                             .setColorMode(PrintAttributes.COLOR_MODE_MONOCHROME)
                             .build());
         }
+        private byte[] buildTestPageUrf() throws IOException {
+            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(requireContext());
+            String name = prefs.getString("printer_name", "Xerox Phaser 3020");
 
+            android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(
+                    UrfEncoder.A4_WIDTH_600, UrfEncoder.A4_HEIGHT_600,
+                    android.graphics.Bitmap.Config.ARGB_8888);
+            bmp.eraseColor(0xFFFFFFFF);
+
+            android.graphics.Canvas canvas = new android.graphics.Canvas(bmp);
+            android.graphics.Paint paint = new android.graphics.Paint(
+                    android.graphics.Paint.ANTI_ALIAS_FLAG);
+            paint.setColor(0xFF000000);
+
+            paint.setTextSize(150f);
+            canvas.drawText("Test Page", 300f, 700f, paint);
+            paint.setTextSize(90f);
+            canvas.drawText("Printer: " + name, 300f, 1000f, paint);
+            canvas.drawText("Source: " + getString(R.string.app_name), 300f, 1150f, paint);
+            canvas.drawText("If you can read this, printing works.", 300f, 1400f, paint);
+
+            byte[] data = UrfEncoder.encode(new android.graphics.Bitmap[]{bmp});
+            bmp.recycle();
+            return data;
+        }
         private byte[] generateMinimalPdf() {
             // 2-page test PDF with varied content for print quality testing
             String p1 = "BT\n" +
