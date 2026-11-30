@@ -8,7 +8,7 @@ This project is a fork of [pirvu/android-print-plugin-xerox-workcenter-3025-wifi
 
 ### Step 1: Download the APK
 
-Download the latest APK from the Releases page of this repository (the file ending in `.apk`, not the "Source code" files).
+Download the latest APK from the [Releases page](https://github.com/conrado-blua/android-print-plugin-xerox-phaser-3020-wifi/releases/latest) (the file ending in `.apk`, not the "Source code" files).
 
 ### Step 2: Install on your phone
 
