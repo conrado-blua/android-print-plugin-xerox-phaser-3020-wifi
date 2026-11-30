@@ -60,12 +60,12 @@ jobs:
             -PVERSION_CODE=${{ steps.version.outputs.VERSION_CODE }}
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk xerox-3025-print-plugin-${{ github.ref_name }}.apk
+        run: cp app/build/outputs/apk/release/app-release.apk xerox-3020-print-plugin-${{ github.ref_name }}.apk
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          files: xerox-3025-print-plugin-${{ github.ref_name }}.apk
+          files: xerox-3020-print-plugin-${{ github.ref_name }}.apk
           generate_release_notes: true
 
       - name: Cleanup keystore
